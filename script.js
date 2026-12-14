@@ -1069,21 +1069,44 @@ function wirePanel(box, id, panel) {
   }
 }
 
+// Naira Tg11202: 5 partes principais (13 botoes = poluido). Cada parte junta abas antigas.
+const ACO_GRUPOS = [
+  ["inicio", "contexto", "mapa"],
+  ["historia", "midia"],
+  ["biblia", "quiz"],
+  ["desafio", "aprend", "conversa", "missao"],
+  ["orar", "diario"],
+];
+const ACO_NOMES = {
+  "3-6": ["Vamos lá!", "Era uma vez...", "Deus fala", "Guardei no coração", "Falando com Deus"],
+  "7-10": ["Pra começar", "A aventura", "Na Bíblia", "Descobri!", "Minha oração"],
+  "11-14": ["Ponto de partida", "A história", "Na Palavra", "Pra levar comigo", "Conversa com Deus"],
+  "15-18": ["Abertura", "Contexto", "Texto bíblico", "Na prática", "Oração"],
+};
+function acoPartes(id) {
+  const tabs = lessonTabs(id);
+  const nomes = ACO_NOMES[getLesson(id).idade] || ACO_NOMES["11-14"];
+  return ACO_GRUPOS.map((g, i) => ({ key: `p${i + 1}`, nome: nomes[i], abas: g.filter((x) => tabs.includes(x)) })).filter((x) => x.abas.length);
+}
+function acoParteDe(id, panel) {
+  const ps = acoPartes(id);
+  return ps.find((x) => x.key === panel) || ps.find((x) => x.abas.includes(panel)) || ps[0];
+}
+
 function renderModuleNav(id) {
   document.getElementById("moduleNav").replaceChildren();
   const content = document.getElementById("moduleContent");
   content.classList.add("aco");
-  const tabs = lessonTabs(id);
+  const partes = acoPartes(id);
   const cores = ACO_CORES[getLesson(id).idade] || ACO_CORES["11-14"];
   const feitas = acoFeitas(id);
-  const total = tabs.length;
-  const barra = `<div class="aco-prog"><div class="aco-barra"><i style="width:${(feitas.filter((p) => tabs.includes(p)).length / total) * 100}%"></i></div><span>${feitas.filter((p) => tabs.includes(p)).length} de ${total} partes</span></div>`;
-  content.innerHTML = barra + tabs.map((panel, i) => {
+  const n = partes.filter((x) => feitas.includes(x.key)).length;
+  const barra = `<div class="aco-prog"><div class="aco-barra"><i style="width:${(n / partes.length) * 100}%"></i></div><span>${n} de ${partes.length} partes</span></div>`;
+  content.innerHTML = barra + partes.map((x, i) => {
     const cor = cores[i % cores.length];
-    const feito = feitas.includes(panel);
-    const nome = panel === "midia" ? mediaLabel(t(), id) : tabName(panel, id);
-    return `<section class="aco-item${feito ? " feito" : ""}" data-panel="${panel}" style="--cor:${cor};--tinta:${ACO_ESCURAS.includes(cor) ? "#FFFFFF" : "#1A1A1A"}">` +
-      `<button type="button" class="aco-cab" aria-expanded="false"><span class="aco-num">${feito ? "✓" : i + 1}</span><span class="aco-nome">${esc(nome)}</span><span class="aco-seta">▾</span></button>` +
+    const feito = feitas.includes(x.key);
+    return `<section class="aco-item${feito ? " feito" : ""}" data-panel="${x.key}" style="--cor:${cor};--tinta:${ACO_ESCURAS.includes(cor) ? "#FFFFFF" : "#1A1A1A"}">` +
+      `<button type="button" class="aco-cab" aria-expanded="false"><span class="aco-num">${feito ? "✓" : i + 1}</span><span class="aco-nome">${esc(x.nome)}</span><span class="aco-seta">▾</span></button>` +
       `<div class="aco-corpo" hidden></div></section>`;
   }).join("");
   content.querySelectorAll(".aco-item").forEach((item) => {
@@ -1106,30 +1129,34 @@ function renderModulePanel(panel, rolar = true) {
   if (!id || !getLesson(id)) return;
   const content = document.getElementById("moduleContent");
   if (!content.querySelector(".aco-item")) renderModuleNav(id);
-  if (!lessonTabs(id).includes(panel)) panel = "inicio";
-  state.activeModulePanel = panel;
+  const parte = acoParteDe(id, panel);
+  state.activeModulePanel = parte.abas[0];
   content.querySelectorAll(".aco-item.aberto").forEach(acoFecha);
-  const item = content.querySelector(`.aco-item[data-panel="${panel}"]`);
+  const item = content.querySelector(`.aco-item[data-panel="${parte.key}"]`);
   const corpo = item.querySelector(".aco-corpo");
-  const feito = acoFeitas(id).includes(panel);
-  corpo.innerHTML = moduleHtml(id, panel) +
+  const feito = acoFeitas(id).includes(parte.key);
+  corpo.innerHTML = parte.abas.map((aba) => {
+    const nome = aba === "midia" ? mediaLabel(t(), id) : tabName(aba, id);
+    return `<div class="aco-sub" data-aba="${aba}"><h3 class="aco-subtit">${esc(nome)}</h3>${moduleHtml(id, aba)}</div>`;
+  }).join("") +
     `<button type="button" class="aco-ok${feito ? " sim" : ""}">${feito ? "✓ Parte feita" : "Terminei esta parte"}</button>`;
   corpo.hidden = false;
   item.classList.add("aberto");
   item.querySelector(".aco-cab").setAttribute("aria-expanded", "true");
-  wirePanel(corpo, id, panel);
+  corpo.querySelectorAll(".aco-sub").forEach((sub) => wirePanel(sub, id, sub.dataset.aba));
   corpo.querySelector(".aco-ok").addEventListener("click", (ev) => {
     const b = ev.currentTarget;
     b.classList.add("sim");
     b.textContent = "✓ Feito!";
-    acoMarca(id, panel);
+    acoMarca(id, parte.key);
     setTimeout(() => {
-      const tabs = lessonTabs(id);
-      const prox = tabs.slice(tabs.indexOf(panel) + 1).find((p) => !acoFeitas(id).includes(p));
+      const ps = acoPartes(id).map((x) => x.key);
+      const prox = ps.slice(ps.indexOf(parte.key) + 1).find((k) => !acoFeitas(id).includes(k));
       renderModuleNav(id);
       if (prox) renderModulePanel(prox);
-      else content.querySelector(`.aco-item[data-panel="${panel}"]`).scrollIntoView({ block: "start", behavior: "smooth" });
+      else content.querySelector(`.aco-item[data-panel="${parte.key}"]`).scrollIntoView({ block: "start", behavior: "smooth" });
     }, 700);
   });
-  if (rolar) setTimeout(() => item.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
+  const alvo = parte.abas.includes(panel) && panel !== parte.abas[0] ? corpo.querySelector(`.aco-sub[data-aba="${panel}"]`) : item;
+  if (rolar) setTimeout(() => alvo.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
 }

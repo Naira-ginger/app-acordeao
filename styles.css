@@ -1650,3 +1650,5 @@ a.vref:hover, a.vref:focus-visible { color: var(--accent); }
 #lessonModuleDialog[data-age="15-18"] .aco-num { background: var(--cor); color: #FFFFFF; }
 /* feito = verde em todas */
 #lessonModuleDialog .aco-item.feito .aco-num { background: #2E9E4F; color: #FFFFFF; }
+.aco-sub + .aco-sub { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #00000022; }
+.aco-subtit { margin: 0 0 8px; font-family: var(--ag-title); font-size: 1.15rem; color: #1A1A1A; }
