@@ -1608,7 +1608,7 @@ a.vref:hover, a.vref:focus-visible { color: var(--accent); }
 /* ---------- ACORDEAO (Naira Tg11194, 14/12/2026) ---------- */
 .module-nav:empty { display: none; }
 #lessonModuleDialog[data-age="3-6"] { --aco-fundo: #5BBFE3; --aco-txt: #FFFFFF; }
-#lessonModuleDialog[data-age="7-10"] { --aco-fundo: #F7A88E; --aco-txt: #2B2B2B; }
+#lessonModuleDialog[data-age="7-10"] { --aco-fundo: #E0938A; --aco-txt: #2B2B2B; }
 #lessonModuleDialog[data-age="11-14"] { --aco-fundo: #7FB99E; --aco-txt: #1A1A1A; }
 #lessonModuleDialog[data-age="15-18"] { --aco-fundo: #FEF4EA; --aco-txt: #012252; }
 .lessonbody.aco { background: var(--aco-fundo, #FEF4EA); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -1626,3 +1626,27 @@ a.vref:hover, a.vref:focus-visible { color: var(--accent); }
 .aco-ok { display: block; width: 100%; min-height: 54px; margin-top: 18px; border: 0; border-radius: 16px; background: #ED5D1E; color: #FFFFFF; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: background .2s; }
 .aco-ok.sim { background: #2E9E4F; }
 #lessonModuleDialog[data-age="3-6"] .aco-item { border: 4px solid #FFFFFF; border-radius: 999px; } #lessonModuleDialog[data-age="3-6"] .aco-item.aberto { border-radius: 28px; }
+
+/* Naira Tg11200 (14/12): salmao = o salmao-rose do GitHub (#E0938A), nao areia.
+   Botoes voltam ao formato por idade do prototipo (pilula / adesivo / faixa / balao) e fonte por idade. */
+#lessonModuleDialog[data-age="3-6"] { --ag-title: Fredoka, sans-serif; --ag-text: Andika, sans-serif; }
+#lessonModuleDialog[data-age="7-10"] { --ag-title: "Patrick Hand SC", cursive; --ag-text: Montserrat, sans-serif; }
+#lessonModuleDialog[data-age="11-14"] { --ag-title: Grandstander, sans-serif; --ag-text: Nunito, sans-serif; }
+#lessonModuleDialog[data-age="15-18"] { --ag-title: Oswald, sans-serif; --ag-text: "Roboto Condensed", sans-serif; }
+/* 7-10 adesivo: contorno escuro, sombra dura, leve inclinacao */
+#lessonModuleDialog[data-age="7-10"] .aco-item { border: 2.5px solid #2B2B2B; border-radius: 10px; box-shadow: 4px 4px 0 #2B2B2B; overflow: visible; }
+#lessonModuleDialog[data-age="7-10"] .aco-item:nth-child(odd of .aco-item) .aco-cab { transform: rotate(-.8deg); }
+#lessonModuleDialog[data-age="7-10"] .aco-item:nth-child(even of .aco-item) .aco-cab { transform: rotate(.8deg); }
+#lessonModuleDialog[data-age="7-10"] .aco-cab { border-radius: 8px; font-size: 1.3rem; font-weight: 400; }
+#lessonModuleDialog[data-age="7-10"] .aco-item.aberto .aco-cab { transform: none; border-radius: 8px 8px 0 0; }
+/* 11-14 faixa: cartao branco de caderno, faixa de cor na lateral, numero em circulo de cor */
+#lessonModuleDialog[data-age="11-14"] .aco-item { border-radius: 12px; border-left: 10px solid var(--cor); box-shadow: 0 2px 6px #0122521f; }
+#lessonModuleDialog[data-age="11-14"] .aco-cab { background: #FFFFFF; color: #1A1A1A; }
+#lessonModuleDialog[data-age="11-14"] .aco-num { flex-basis: 30px; height: 30px; background: var(--cor); color: var(--tinta); }
+/* 15-18 balao: creme, contorno preto, CAIXA ALTA na cor */
+#lessonModuleDialog[data-age="15-18"] .aco-item { background: #FFF8E9; border: 2.5px solid #1A1A1A; border-radius: 30px; box-shadow: none; }
+#lessonModuleDialog[data-age="15-18"] .aco-item.aberto { border-radius: 24px; }
+#lessonModuleDialog[data-age="15-18"] .aco-cab { background: #FFF8E9; color: var(--cor); text-transform: uppercase; font-size: 1.25rem; padding: 14px 22px; }
+#lessonModuleDialog[data-age="15-18"] .aco-num { background: var(--cor); color: #FFFFFF; }
+/* feito = verde em todas */
+#lessonModuleDialog .aco-item.feito .aco-num { background: #2E9E4F; color: #FFFFFF; }
