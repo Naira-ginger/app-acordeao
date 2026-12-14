@@ -1652,3 +1652,10 @@ a.vref:hover, a.vref:focus-visible { color: var(--accent); }
 #lessonModuleDialog .aco-item.feito .aco-num { background: #2E9E4F; color: #FFFFFF; }
 .aco-sub + .aco-sub { margin-top: 22px; padding-top: 16px; border-top: 2px dashed #00000022; }
 .aco-subtit { margin: 0 0 8px; font-family: var(--ag-title); font-size: 1.15rem; color: #1A1A1A; }
+.aco-marcador { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; border: 0; border-radius: 18px; background: #FFFFFF; box-shadow: 0 4px 14px #0000001f; text-align: left; cursor: pointer; font: inherit; color: #1A1A1A; }
+.aco-marcador > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.aco-marcador small { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #C4736A; font-weight: 700; }
+.aco-marcador strong { font-size: 18px; }
+.aco-marcador em { font-style: normal; font-size: 14px; opacity: .8; }
+.aco-marc-ico { font-size: 28px; }
+.aco-marc-ir { padding: 10px 16px; border-radius: 999px; background: #ED5D1E; color: #FFFFFF; font-weight: 800; white-space: nowrap; }

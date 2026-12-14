@@ -1131,6 +1131,7 @@ function renderModulePanel(panel, rolar = true) {
   if (!content.querySelector(".aco-item")) renderModuleNav(id);
   const parte = acoParteDe(id, panel);
   state.activeModulePanel = parte.abas[0];
+  localStorage.setItem("cv-licao-marcador", JSON.stringify({ id, parte: parte.key }));
   content.querySelectorAll(".aco-item.aberto").forEach(acoFecha);
   const item = content.querySelector(`.aco-item[data-panel="${parte.key}"]`);
   const corpo = item.querySelector(".aco-corpo");
@@ -1160,3 +1161,21 @@ function renderModulePanel(panel, rolar = true) {
   const alvo = parte.abas.includes(panel) && panel !== parte.abas[0] ? corpo.querySelector(`.aco-sub[data-aba="${panel}"]`) : item;
   if (rolar) setTimeout(() => alvo.scrollIntoView({ block: "start", behavior: "smooth" }), 30);
 }
+
+// Naira Tg11202: marcador da licao - lembra onde a pessoa parou (licao + parte).
+const _renderLessonsAco = renderLessons;
+renderLessons = function () {
+  _renderLessonsAco();
+  let m = null;
+  try { m = JSON.parse(localStorage.getItem("cv-licao-marcador") || "null"); } catch (e) { m = null; }
+  if (!m || !getLesson(m.id)) return;
+  if (state.lessonAge !== "all" && getLesson(m.id).idade !== state.lessonAge) return;
+  const parte = acoParteDe(m.id, m.parte);
+  const n = acoPartes(m.id).indexOf(parte) + 1;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "aco-marcador";
+  b.innerHTML = `<span class="aco-marc-ico">🔖</span><span><small>Onde você parou</small><strong>${esc(lessonTitle(getLesson(m.id)))}</strong><em>${esc(ageLabel(getLesson(m.id).idade))} · parte ${n}: ${esc(parte.nome)}</em></span><span class="aco-marc-ir">Continuar ▸</span>`;
+  b.addEventListener("click", () => openLessonModule(m.id, parte.key));
+  document.getElementById("lessonGrid").prepend(b);
+};
