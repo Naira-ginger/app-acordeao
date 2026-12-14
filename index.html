@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEGÍTIMO · MERGULHANDO NA PALAVRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&family=Bricolage+Grotesque:wght@600;800&family=Fredoka:wght@500;700&family=Inter:wght@400;600&family=Lexend:wght@400;600&family=Outfit:wght@600;800&display=swap" />
+    <link rel="stylesheet" href="./styles.css?v=9b" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegacao principal">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">L</div>
+          <div>
+            <strong>LEGÍTIMO</strong>
+            <span data-i18n="brandSub">Bíblia e lições em contexto</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Areas do app">
+          <button class="nav-tab" data-view="bible" data-scene="a" type="button"><span aria-hidden="true">01</span><bdi class="nav-label">Biblia</bdi></button>
+          <button class="nav-tab" data-view="reader" data-scene="b" type="button"><span aria-hidden="true">02</span><bdi class="nav-label">Leitura</bdi></button>
+          <button class="nav-tab active" data-view="lessons" data-scene="c" type="button"><span aria-hidden="true">03</span><bdi class="nav-label">MERGULHANDO NA PALAVRA</bdi></button>
+          <button class="nav-tab" data-view="media" data-scene="d" type="button"><span aria-hidden="true">04</span><bdi class="nav-label">Midia</bdi></button>
+          <button class="nav-tab" data-view="path" data-scene="a" type="button"><span aria-hidden="true">05</span><bdi class="nav-label">Minha trilha</bdi></button>
+          <button class="nav-tab" data-view="access" data-scene="b" type="button"><span aria-hidden="true">06</span><bdi class="nav-label">Acesso</bdi></button>
+          <button class="nav-tab" data-view="admin" data-scene="c" type="button"><span aria-hidden="true">07</span><bdi class="nav-label">Painel</bdi></button>
+          <button class="nav-tab" data-view="preflight" data-scene="d" type="button"><span aria-hidden="true">08</span><bdi class="nav-label">Preflight</bdi></button>
+        </nav>
+
+        <section class="account-panel" aria-label="Conta atual">
+          <span class="eyebrow" data-i18n="bookmark">Marcador</span>
+          <strong id="bookmarkLabel">Genesis 1</strong>
+          <span id="accountAccess" data-i18n="savedHere">Salvo neste dispositivo</span>
+          <button id="continueReading" type="button" data-i18n="continue">Continuar leitura</button>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow" id="viewKicker">Biblia offline</span>
+            <h1 id="viewTitle">Livros</h1>
+          </div>
+          <div class="top-actions">
+            <label class="search">
+              <span data-i18n="search">Buscar</span>
+              <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Livro, lição ou tema" />
+            </label>
+            <label class="select-control">
+              <span data-i18n="lang">Idioma</span>
+              <select id="languageSelect" aria-label="Idioma">
+                <option value="pt">PT</option>
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <section class="view" id="bibleView" aria-labelledby="viewTitle">
+          <div class="status-strip" id="libraryStatus"></div>
+          <div class="toolbar">
+            <div class="segmented" aria-label="Filtro de testamento">
+              <button class="filter active" data-filter="testament" data-value="all" type="button" data-i18n="all">Todos</button>
+              <button class="filter" data-filter="testament" data-value="old" type="button" data-i18n="old">Antigo</button>
+              <button class="filter" data-filter="testament" data-value="new" type="button" data-i18n="new">Novo</button>
+            </div>
+            <button id="openBookmark" type="button" data-i18n="openBookmark">Abrir marcador</button>
+          </div>
+          <div class="book-grid" id="bookGrid"></div>
+        </section>
+
+        <section class="view" id="readerView">
+          <div class="reader-stage" id="readerStage">
+            <div class="reader-topline">
+              <button id="backToLibrary" class="ghost-button" type="button">Voltar</button>
+              <div>
+                <span class="eyebrow" id="readerBookMeta">Antigo Testamento</span>
+                <h2 id="readerTitle">Genesis 1</h2>
+              </div>
+              <button id="summaryButton" class="summary-button" type="button">Resumo</button>
+            </div>
+
+            <article class="reading-card" aria-live="polite">
+              <div class="chapter-pager">
+                <button id="prevChapter" class="page-button" type="button" aria-label="Capitulo anterior">Anterior</button>
+                <div class="chapter-count" id="chapterCount">1 / 1</div>
+                <button id="nextChapter" class="page-button" type="button" aria-label="Proximo capitulo">Proximo</button>
+              </div>
+              <div class="verse-list" id="verseList"></div>
+              <footer class="reader-footer" aria-label="Ferramentas de leitura">
+                <button id="saveBookmark" class="footer-icon" type="button">Marcador</button>
+                <button id="copyChapter" class="footer-icon" type="button">Copiar</button>
+                <button id="favoriteChapter" class="footer-icon" type="button">Favorito</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <section class="view active" id="lessonsView">
+          <div class="status-strip" id="lessonStatus"></div>
+          <div class="toolbar">
+            <div class="segmented" id="serieFilter" aria-label="Lição"></div>
+            <div class="segmented" aria-label="Faixa etária">
+              <button class="age-filter active" data-value="all" type="button" data-i18n="allAges">Todas</button>
+              <button class="age-filter" data-value="3-6" type="button">3 a 6 anos</button>
+              <button class="age-filter" data-value="7-10" type="button">7 a 10 anos</button>
+              <button class="age-filter" data-value="11-14" type="button">11 a 14 anos</button>
+              <button class="age-filter" data-value="15-18" type="button">15 a 18 anos</button>
+            </div>
+          </div>
+          <div class="lesson-grid" id="lessonGrid"></div>
+        </section>
+
+        <section class="view" id="mediaView">
+          <div class="status-strip" id="mediaStatus"></div>
+          <div class="toolbar">
+            <div class="segmented" aria-label="Filtro de midia">
+              <button class="media-filter active" data-value="all" type="button" data-i18n="all">Todos</button>
+              <button class="media-filter" data-value="podcast" type="button" data-i18n="audios">Áudios</button>
+              <button class="media-filter" data-value="video" type="button" data-i18n="videos">Vídeos</button>
+            </div>
+          </div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </section>
+
+        <section class="view" id="pathView">
+          <div class="path-layout">
+            <section class="progress-panel">
+              <span class="eyebrow" data-i18n="progress">Progresso</span>
+              <h2 id="pathTitle">4 lições × 4 idades</h2>
+              <div class="progress-track"><span id="pathBar" style="width: 0%"></span></div>
+              <p id="pathText"></p>
+            </section>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+        </section>
+
+        <section class="view" id="accessView">
+          <div class="status-strip" id="accessStatus"></div>
+          <div class="two-column">
+            <section class="access-box">
+              <span class="eyebrow">Assinatura</span>
+              <h2>Plano pago</h2>
+              <p>Pais, professores e igrejas mantem assinatura ativa para acessar biblioteca completa, videos e materiais.</p>
+              <div class="plan-list">
+                <button class="plan-option active" data-plan="individual" type="button">
+                  <strong>Individual</strong>
+                  <span>Casa ou professor solo</span>
+                </button>
+                <button class="plan-option" data-plan="church" type="button">
+                  <strong>Igreja/escola</strong>
+                  <span>Equipe pequena</span>
+                </button>
+              </div>
+              <button id="startCheckout" type="button">Simular checkout</button>
+            </section>
+            <section class="access-box mission">
+              <span class="eyebrow">Missao</span>
+              <h2>Acesso gratuito</h2>
+              <p>Codigos de parceiro, aprovacao manual e regioes sensiveis entram sem pagamento, com registro minimo.</p>
+              <form id="codeForm">
+                <label>Codigo de parceiro
+                  <input id="accessCode" autocomplete="off" placeholder="MISSION-2026" />
+                </label>
+                <button type="submit">Validar codigo</button>
+              </form>
+              <p id="codeResult" class="result-text"></p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="adminView">
+          <div class="admin-layout">
+            <form class="admin-form" id="lessonForm">
+              <div>
+                <span class="eyebrow">Painel administrativo</span>
+                <h2>Cadastrar mergulho</h2>
+              </div>
+              <label>Titulo
+                <input name="title" required placeholder="Ex.: Daniel escolhe ser fiel" />
+              </label>
+              <div class="form-grid">
+                <label>Idioma
+                  <select name="language">
+                    <option value="pt">Portugues</option>
+                    <option value="en">English</option>
+                  </select>
+                </label>
+                <label>Faixa
+                  <select name="age">
+                    <option value="6-8">6 a 8</option>
+                    <option value="9-11">9 a 11</option>
+                    <option value="12-14">12 a 14</option>
+                  </select>
+                </label>
+              </div>
+              <label>Tema
+                <input name="theme" required placeholder="Coragem, fe, obediencia" />
+              </label>
+              <label>Objetivo espiritual
+                <textarea name="goal" required placeholder="A crianca entende que..."></textarea>
+              </label>
+              <button type="submit">Salvar mergulho de exemplo</button>
+              <p class="result-text" id="lessonAdminResult"></p>
+            </form>
+            <form class="admin-form" id="chapterForm">
+              <div>
+                <span class="eyebrow">Dados locais</span>
+                <h2>Cadastrar capitulo demo</h2>
+              </div>
+              <label>Livro
+                <input name="book" required placeholder="Ex.: Joao" />
+              </label>
+              <div class="form-grid">
+                <label>Idioma
+                  <select name="language">
+                    <option value="pt">Portugues</option>
+                    <option value="en">English</option>
+                    <option value="es">Espanol</option>
+                  </select>
+                </label>
+                <label>Capitulo
+                  <input name="chapter" type="number" min="1" value="1" />
+                </label>
+              </div>
+              <label>Resumo estatico
+                <textarea name="summary" required placeholder="Resumo teologico offline"></textarea>
+              </label>
+              <button type="submit">Salvar exemplo local</button>
+              <p class="result-text" id="adminResult"></p>
+            </form>
+            <section class="review-panel">
+              <span class="eyebrow">Estrutura</span>
+              <h2>Modelo local</h2>
+              <div id="dataModelList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="preflightView">
+          <div class="preflight-list" id="preflightList"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="veilLayer" aria-hidden="true"></div>
+    <div id="blueLight" aria-hidden="true"></div>
+    <section class="light-filter" aria-label="Conforto visual">
+      <button id="themeToggle" type="button" title="Alternar Dia/Noite" aria-label="Alternar Dia/Noite"></button>
+      <div class="lf-ctl">
+        <span class="lf-cap">Clean &harr; Dark</span>
+        <input id="veilLevel" type="range" min="0" max="100" value="44" aria-label="Ajuste do fundo: clean a dark" />
+      </div>
+      <div class="lf-ctl">
+        <span class="lf-cap">Forca luz azul &harr;</span>
+        <input id="blueLightLevel" type="range" min="0" max="100" value="0" aria-label="Intensidade do filtro de luz azul" />
+      </div>
+    </section>
+
+    <template id="lessonCardTemplate">
+      <article class="lesson-card">
+        <div class="lesson-art" aria-hidden="true"></div>
+        <div class="lesson-body">
+          <div class="meta-row"></div>
+          <h2></h2>
+          <p></p>
+          <div class="card-actions">
+            <button type="button" class="primary-action">Abrir mergulho</button>
+            <button type="button" class="secondary-action">Materiais</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <dialog class="summary-dialog" id="summaryDialog">
+      <div class="summary-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="dialog-header">
+          <div>
+            <span class="eyebrow" id="summaryMeta"></span>
+            <h2 id="summaryTitle">Resumo do Capitulo</h2>
+          </div>
+          <button class="icon-action" id="closeSummary" type="button" title="Fechar" aria-label="Fechar">x</button>
+        </div>
+        <div id="summaryText" class="summary-text"></div>
+      </div>
+    </dialog>
+
+    <dialog class="module-dialog" id="lessonModuleDialog">
+      <div class="dialog-header">
+        <div>
+          <h2 id="moduleTitle">Materiais</h2>
+          <p class="module-sub" id="moduleMeta">Módulo do mergulho</p>
+        </div>
+        <button id="moduleDone" type="button">Marcar feita</button>
+        <button class="icon-action" id="closeModule" type="button" title="Fechar" aria-label="Fechar">x</button>
+      </div>
+      <nav class="module-nav" id="moduleNav" aria-label="Abas da lição"></nav>
+      <article class="lessonbody" id="moduleContent"></article>
+    </dialog>
+
+    <script src="./biblia.js?v=8"></script>
+    <script src="./licoes.js?v=9"></script>
+    <script src="./extras.js?v=8"></script>
+    <script src="./script.js?v=11"></script>
+  </body>
+</html>
