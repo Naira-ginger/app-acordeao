@@ -1171,7 +1171,7 @@ renderLessons = function () {
   if (!m || !getLesson(m.id)) return;
   if (state.lessonAge !== "all" && getLesson(m.id).idade !== state.lessonAge) return;
   const parte = acoParteDe(m.id, m.parte);
-  const n = acoPartes(m.id).indexOf(parte) + 1;
+  const n = acoPartes(m.id).findIndex((x) => x.key === parte.key) + 1;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "aco-marcador";
