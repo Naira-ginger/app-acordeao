@@ -20,14 +20,32 @@ const pilotModules = {
 };
 const PILOT = Object.assign({}, window.EXTRAS || {}, { "nasc-7": pilotModules["nasc-jesus-pt"] });
 
-// Midia real: audios Luz 15-18 + podcasts + videos nasc-7/temp-7.
+// Midia real (Tg11303; nasc-3/7 = videos por episodio Tg11309, Gemini Notebook): podcasts 15-18 e videos em partes <=10 min; leitura etapa 1/2 NAO e podcast (fora).
 const MEDIA = [
-  { lesson: "luz-15", type: "podcast", format: "audio", src: "./media/luz-15-etapa-1.mp3", title: { pt: "A Criação e a Luz Verdadeira · 15-18 · Etapa 1", en: "Creation and the True Light · 15-18 · Part 1", es: "La Creación y la Luz Verdadera · 15-18 · Etapa 1" }, status: "ok" },
-  { lesson: "luz-15", type: "podcast", format: "audio", src: "./media/luz-15-etapa-2.mp3", title: { pt: "A Criação e a Luz Verdadeira · 15-18 · Etapa 2", en: "Creation and the True Light · 15-18 · Part 2", es: "La Creación y la Luz Verdadera · 15-18 · Etapa 2" }, status: "ok" },
-  // EM CONFERENCIA, arquivo ausente: { lesson: "luz-15", type: "podcast", format: "audio", src: "./media/luz-15-podcast-pt.m4a", title: { pt: "Podcast · A Criação e a primeira luz · A luz do mundo antes do sol · 15-18 (PT)", en: "Podcast · Creation and the first light · The light of the world before the sun · 15-18 (PT)", es: "Podcast · La Creación y la primera luz · La luz del mundo antes del sol · 15-18 (PT)" }, status: "pendente" },
-  // EM CONFERENCIA, arquivo ausente: { lesson: "luz-15", type: "podcast", format: "audio", src: "./media/luz-15-podcast-en.m4a", title: { pt: "Podcast · A Criação e a primeira luz · The Light Before the Sun · 15-18 (EN)", en: "Podcast · Creation and the first light · The Light Before the Sun · 15-18 (EN)", es: "Podcast · La Creación y la primera luz · The Light Before the Sun · 15-18 (EN)" }, status: "pendente" },
-  // EM CONFERENCIA, arquivo ausente: { lesson: "nasc-7", serie: "nasc", type: "video", format: "video", src: "./media/nasc-7-video.mp4", title: { pt: "Vídeo · Nascimento de Jesus · Rei nascido numa manjedoura · 7-10", en: "Video · The Birth of Jesus · A King born in a manger · 7-10 (PT)", es: "Video · El Nacimiento de Jesús · Rey nacido en un pesebre · 7-10 (PT)" }, status: "pendente" },
-  // EM CONFERENCIA, arquivo ausente: { lesson: "temp-7", serie: "temp", type: "video", format: "video", src: "./media/temp-7-video.mp4", title: { pt: "Vídeo · Jesus e a tempestade · Jesus acalma a tempestade · 7-10", en: "Video · Jesus and the storm · Jesus calms the storm · 7-10 (PT)", es: "Video · Jesús y la tempestad · Jesús calma la tempestad · 7-10 (PT)" }, status: "pendente" },
+  { lesson: "luz-3", serie: "luz", type: "video", format: "video", src: "./media/luz-3-ep1.mp4", title: { pt: "Vídeo · A Criação e a Luz Verdadeira · 3-6 · Parte 1/1 (7:41)", en: "Video · Creation and the True Light · 3-6 (PT) · Part 1/1 (7:41)", es: "Video · La Creación y la Luz Verdadera · 3-6 (PT) · Parte 1/1 (7:41)" }, status: "conferencia" },
+  { lesson: "luz-7", serie: "luz", type: "video", format: "video", src: "./media/luz-7-ep1.mp4", title: { pt: "Vídeo · A Criação e a Luz Verdadeira · 7-10 · Parte 1/2 (8:50)", en: "Video · Creation and the True Light · 7-10 (PT) · Part 1/2 (8:50)", es: "Video · La Creación y la Luz Verdadera · 7-10 (PT) · Parte 1/2 (8:50)" }, status: "conferencia" },
+  { lesson: "luz-7", serie: "luz", type: "video", format: "video", src: "./media/luz-7-ep2.mp4", title: { pt: "Vídeo · A Criação e a Luz Verdadeira · 7-10 · Parte 2/2 (6:05)", en: "Video · Creation and the True Light · 7-10 (PT) · Part 2/2 (6:05)", es: "Video · La Creación y la Luz Verdadera · 7-10 (PT) · Parte 2/2 (6:05)" }, status: "conferencia" },
+  { lesson: "luz-11", serie: "luz", type: "video", format: "video", src: "./media/luz-11-ep1.mp4", title: { pt: "Vídeo · A Criação e a Luz Verdadeira · 11-14 · Parte 1/2 (5:34)", en: "Video · Creation and the True Light · 11-14 (PT) · Part 1/2 (5:34)", es: "Video · La Creación y la Luz Verdadera · 11-14 (PT) · Parte 1/2 (5:34)" }, status: "conferencia" },
+  { lesson: "luz-11", serie: "luz", type: "video", format: "video", src: "./media/luz-11-ep2.mp4", title: { pt: "Vídeo · A Criação e a Luz Verdadeira · 11-14 · Parte 2/2 (7:54)", en: "Video · Creation and the True Light · 11-14 (PT) · Part 2/2 (7:54)", es: "Video · La Creación y la Luz Verdadera · 11-14 (PT) · Parte 2/2 (7:54)" }, status: "conferencia" },
+  { lesson: "luz-15", serie: "luz", type: "podcast", format: "audio", src: "./media/luz-15-ep1.m4a", title: { pt: "Podcast · A Criação e a Luz Verdadeira · 15-18 · Parte 1/4 (16:14)", en: "Podcast · Creation and the True Light · 15-18 (PT) · Part 1/4 (16:14)", es: "Podcast · La Creación y la Luz Verdadera · 15-18 (PT) · Parte 1/4 (16:14)" }, status: "conferencia" },
+  { lesson: "luz-15", serie: "luz", type: "podcast", format: "audio", src: "./media/luz-15-ep2.m4a", title: { pt: "Podcast · A Criação e a Luz Verdadeira · 15-18 · Parte 2/4 (12:47)", en: "Podcast · Creation and the True Light · 15-18 (PT) · Part 2/4 (12:47)", es: "Podcast · La Creación y la Luz Verdadera · 15-18 (PT) · Parte 2/4 (12:47)" }, status: "conferencia" },
+  { lesson: "luz-15", serie: "luz", type: "podcast", format: "audio", src: "./media/luz-15-ep3.m4a", title: { pt: "Podcast · A Criação e a Luz Verdadeira · 15-18 · Parte 3/4 (24:45)", en: "Podcast · Creation and the True Light · 15-18 (PT) · Part 3/4 (24:45)", es: "Podcast · La Creación y la Luz Verdadera · 15-18 (PT) · Parte 3/4 (24:45)" }, status: "conferencia" },
+  { lesson: "luz-15", serie: "luz", type: "podcast", format: "audio", src: "./media/luz-15-ep4.m4a", title: { pt: "Podcast · A Criação e a Luz Verdadeira · 15-18 · Parte 4/4 (21:07)", en: "Podcast · Creation and the True Light · 15-18 (PT) · Part 4/4 (21:07)", es: "Podcast · La Creación y la Luz Verdadera · 15-18 (PT) · Parte 4/4 (21:07)" }, status: "conferencia" },
+  { lesson: "nasc-3", serie: "nasc", type: "video", format: "video", src: "./media/nasc-3-ep1.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 3-6 · Parte 1/2 (6:38)", en: "Video · The Birth of Jesus · 3-6 (PT) · Part 1/2 (6:38)", es: "Video · El Nacimiento de Jesús · 3-6 (PT) · Parte 1/2 (6:38)" }, status: "conferencia" },
+  { lesson: "nasc-3", serie: "nasc", type: "video", format: "video", src: "./media/nasc-3-ep2.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 3-6 · Parte 2/2 (8:27)", en: "Video · The Birth of Jesus · 3-6 (PT) · Part 2/2 (8:27)", es: "Video · El Nacimiento de Jesús · 3-6 (PT) · Parte 2/2 (8:27)" }, status: "conferencia" },
+  { lesson: "nasc-7", serie: "nasc", type: "video", format: "video", src: "./media/nasc-7-ep1.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 7-10 · Parte 1/3 (7:04)", en: "Video · The Birth of Jesus · 7-10 (PT) · Part 1/3 (7:04)", es: "Video · El Nacimiento de Jesús · 7-10 (PT) · Parte 1/3 (7:04)" }, status: "conferencia" },
+  { lesson: "nasc-7", serie: "nasc", type: "video", format: "video", src: "./media/nasc-7-ep2.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 7-10 · Parte 2/3 (5:31)", en: "Video · The Birth of Jesus · 7-10 (PT) · Part 2/3 (5:31)", es: "Video · El Nacimiento de Jesús · 7-10 (PT) · Parte 2/3 (5:31)" }, status: "conferencia" },
+  { lesson: "nasc-7", serie: "nasc", type: "video", format: "video", src: "./media/nasc-7-ep3.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 7-10 · Parte 3/3 (8:06)", en: "Video · The Birth of Jesus · 7-10 (PT) · Part 3/3 (8:06)", es: "Video · El Nacimiento de Jesús · 7-10 (PT) · Parte 3/3 (8:06)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep1.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 1/8 (5:13)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 1/8 (5:13)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 1/8 (5:13)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep2.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 2/8 (5:42)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 2/8 (5:42)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 2/8 (5:42)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep3.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 3/8 (7:20)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 3/8 (7:20)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 3/8 (7:20)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep4.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 4/8 (5:18)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 4/8 (5:18)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 4/8 (5:18)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep5.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 5/8 (7:09)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 5/8 (7:09)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 5/8 (7:09)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep6.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 6/8 (6:09)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 6/8 (6:09)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 6/8 (6:09)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep7.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 7/8 (5:53)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 7/8 (5:53)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 7/8 (5:53)" }, status: "conferencia" },
+  { lesson: "nasc-11", serie: "nasc", type: "video", format: "video", src: "./media/nasc-11-ep8.mp4", title: { pt: "Vídeo · O Nascimento de Jesus · 11-14 · Parte 8/8 (6:10)", en: "Video · The Birth of Jesus · 11-14 (PT) · Part 8/8 (6:10)", es: "Video · El Nacimiento de Jesús · 11-14 (PT) · Parte 8/8 (6:10)" }, status: "conferencia" },
+  { lesson: "temp-3", serie: "temp", type: "video", format: "video", src: "./media/temp-3-ep1.mp4", title: { pt: "Vídeo · Jesus acalma a tempestade · 3-6 · Parte 1/1 (5:53)", en: "Video · Jesus calms the storm · 3-6 (PT) · Part 1/1 (5:53)", es: "Video · Jesús calma la tempestad · 3-6 (PT) · Parte 1/1 (5:53)" }, status: "conferencia" },
+  { lesson: "temp-7", serie: "temp", type: "video", format: "video", src: "./media/temp-7-ep1.mp4", title: { pt: "Vídeo · Jesus acalma a tempestade · 7-10 · Parte 1/2 (6:34)", en: "Video · Jesus calms the storm · 7-10 (PT) · Part 1/2 (6:34)", es: "Video · Jesús calma la tempestad · 7-10 (PT) · Parte 1/2 (6:34)" }, status: "conferencia" },
   ...LIC.series.filter((s) => s.id === "luz" || s.id === "dan").map((s) => ({ lesson: "", serie: s.id, type: "video", format: "video", src: "", title: s.titulo, status: "planned" })),
 ];
 
@@ -419,11 +437,11 @@ function moduleHtmlBody(id, panel) {
   }
   if (panel === "midia") {
     const k = mediaKind(id);
-    const items = MEDIA.filter((m) => m.lesson === id && m.src && m.status === "ok" && !(k === "vid" && m.format !== "video") && !(k === "pod" && m.format === "video"));
+    const items = MEDIA.filter((m) => m.lesson === id && ((m.src && m.status === "ok" && !(k === "vid" && m.format !== "video") && !(k === "pod" && m.format === "video")) || m.status === "conferencia" || m.status === "notebooklm"));
     const head = `<h2>${mediaLabel(tr, id)}</h2>`;
     if (!items.length) return head + `<p>${mediaSoon(tr, id)}</p>`;
     return head + items.map((m) =>
-      `<div class="audio-item"><b>${esc(L3(m.title))}</b>${m.format === "video" ? `<video controls playsinline preload="metadata" src="${m.src}"></video>` : `<audio controls preload="none" src="${m.src}"></audio>`}</div>`).join("");
+      `<div class="audio-item"><b>${esc(L3(m.title))}</b>${m.status === "conferencia" ? `<span class="media-selo">EM CONFERÊNCIA</span>` : m.status === "notebooklm" ? `<span class="media-selo">SÓ NO NOTEBOOKLM, FALTA BAIXAR</span>` : ""}${!m.src ? "" : m.format === "video" ? `<video controls playsinline preload="metadata" src="${m.src}"></video>` : `<audio controls preload="none" src="${m.src}"></audio>`}</div>`).join("");
   }
   return emptyBox;
 }
@@ -1179,3 +1197,254 @@ renderLessons = function () {
   b.addEventListener("click", () => openLessonModule(m.id, parte.key));
   document.getElementById("lessonGrid").prepend(b);
 };
+
+// ---------- ENTRADA NEUTRA + IDADE COLORIDA (Naira Tg11255, 14/12/2026) ----------
+// 1a pagina: so "Qual e a sua idade?" e 4 botoes, sem numeros nem filtros.
+// Dentro da idade: tela toda na cor da idade, faixa com a idade e botao "Trocar idade".
+const ENT_TXT = {
+  pt: { q: "Qual é a sua idade?", sub: "Toque na sua idade para entrar", troca: "Trocar idade", hist: "histórias" },
+  en: { q: "How old are you?", sub: "Tap your age to come in", troca: "Change age", hist: "stories" },
+  es: { q: "¿Cuántos años tienes?", sub: "Toca tu edad para entrar", troca: "Cambiar edad", hist: "historias" },
+};
+renderAgeCards = function (grid) {
+  const tx = ENT_TXT[state.language] || ENT_TXT.pt;
+  const head = document.createElement("div");
+  head.className = "ent-cab";
+  head.innerHTML = `<h2>${esc(tx.q)}</h2><p>${esc(tx.sub)}</p>`;
+  grid.appendChild(head);
+  AGES.forEach((age) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "ent-idade";
+    card.innerHTML = `<strong>${esc(ageLabel(age))}</strong><span aria-hidden="true">›</span>`;
+    card.addEventListener("click", () => { setAge(age); window.scrollTo({ top: 0 }); });
+    grid.appendChild(card);
+  });
+};
+const _renderLessonsEnt = renderLessons;
+renderLessons = function () {
+  _renderLessonsEnt();
+  const entrada = state.lessonAge === "all" && !state.query.trim();
+  const naIdade = state.lessonAge !== "all";
+  const onLessons = state.view === "lessons";
+  document.body.classList.toggle("ent-neutra", entrada && onLessons);
+  AGES.forEach((a) => document.body.classList.toggle("ent-cor-" + a, naIdade && onLessons && state.lessonAge === a));
+  const grid = document.getElementById("lessonGrid");
+  if (entrada) { grid.querySelectorAll(".aco-marcador").forEach((m) => m.remove()); return; }
+  if (!naIdade) return;
+  const tx = ENT_TXT[state.language] || ENT_TXT.pt;
+  const age = state.lessonAge;
+  const n = LIC.ordem.filter((id) => getLesson(id) && String(getLesson(id).idade) === age).length;
+  const faixa = document.createElement("div");
+  faixa.className = "ent-faixa";
+  faixa.innerHTML = `<span class="ent-ico" aria-hidden="true">${AGE_INFO[age].icon}</span><span class="ent-tit"><strong>${esc(ageLabel(age))}</strong><em>${esc(L3(AGE_INFO[age].nick))} · ${n} ${esc(tx.hist)}</em></span><button type="button" class="ent-troca">‹ ${esc(tx.troca)}</button>`;
+  faixa.querySelector(".ent-troca").addEventListener("click", () => { setAge("all"); window.scrollTo({ top: 0 }); });
+  grid.prepend(faixa);
+};
+const _setViewEnt = setView;
+setView = function (view) { _setViewEnt(view); renderLessons(); };
+// Toda abertura comeca na entrada neutra (irmaos no mesmo aparelho escolhem a propria idade).
+state.lessonAge = "all";
+renderLessons();
+
+// ---------- IDENTIDADE + MENU DAS IDADES (Naira Tg11270, 14/12/2026) ----------
+// "Mergulhando na Palavra" no alto do menu da esquerda, as 4 idades logo embaixo, cores solidas.
+(function () {
+  const tabs = document.querySelector(".nav-tabs");
+  const merg = tabs && tabs.querySelector('.nav-tab[data-view="lessons"]');
+  if (!merg) return;
+  tabs.prepend(merg);
+  const box = document.createElement("div");
+  box.className = "nav-idades";
+  AGES.forEach((age) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "nav-idade nav-idade-" + age;
+    b.dataset.age = age;
+    b.textContent = ageLabel(age);
+    b.addEventListener("click", () => { setView("lessons"); setAge(age); window.scrollTo({ top: 0 }); });
+    box.appendChild(b);
+  });
+  merg.after(box);
+})();
+const _renderLessonsId = renderLessons;
+renderLessons = function () {
+  _renderLessonsId();
+  document.querySelectorAll(".nav-idade").forEach((b) => {
+    b.textContent = ageLabel(b.dataset.age);
+    b.classList.toggle("active", state.view === "lessons" && state.lessonAge === b.dataset.age);
+  });
+  document.querySelectorAll("#lessonGrid .ent-idade").forEach((c, i) => c.classList.add("ent-idade-" + AGES[i]));
+};
+renderLessons();
+
+// ---------- CORES E FONTES DEFINIDAS + AREAS DENTRO DA IDADE (Naira Tg11271, 14/12/2026) ----------
+// Biblia, Leitura, Midia e Minha trilha saem do menu e entram dentro de cada idade.
+const ENT_AREAS = ["bible", "reader", "media", "path"];
+const _renderLessonsAreas = renderLessons;
+renderLessons = function () {
+  _renderLessonsAreas();
+  const age = state.lessonAge;
+  const dentro = age !== "all" && (state.view === "lessons" || ENT_AREAS.includes(state.view));
+  AGES.forEach((a) => document.body.classList.toggle("ent-cor-" + a, dentro && age === a));
+  const faixa = document.querySelector("#lessonGrid .ent-faixa");
+  if (!faixa || faixa.querySelector(".ent-areas")) return;
+  const row = document.createElement("div");
+  row.className = "ent-areas";
+  ENT_AREAS.forEach((v) => {
+    const tab = document.querySelector('.nav-tab[data-view="' + v + '"] .nav-label');
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ent-area";
+    b.textContent = tab ? tab.textContent : v;
+    b.addEventListener("click", () => { setView(v); window.scrollTo({ top: 0 }); });
+    row.appendChild(b);
+  });
+  faixa.appendChild(row);
+};
+renderLessons();
+
+// ---------- CORRECOES Naira Tg11303/11305 (14/12/2026) ----------
+// (4) Midia mostra so a idade em que a pessoa esta; nada "em preparacao" de outra idade.
+renderMedia = function () {
+  const tr = t();
+  const grid = document.getElementById("mediaGrid");
+  const query = state.query.trim().toLowerCase();
+  const age = state.lessonAge;
+  const daIdade = MEDIA.filter((m) => m.src && m.lesson && getLesson(m.lesson) && (age === "all" || String(getLesson(m.lesson).idade) === age));
+  const fpod = document.querySelector('.media-filter[data-value="podcast"]');
+  if (fpod) fpod.hidden = age !== "all" && age !== "15-18";
+  if (fpod && fpod.hidden && state.mediaType === "podcast") state.mediaType = "all";
+  const itens = daIdade
+    .filter((m) => state.mediaType === "all" || m.type === state.mediaType)
+    .filter((m) => !query || `${L3(m.title)} ${m.type}`.toLowerCase().includes(query));
+  const st = document.getElementById("mediaStatus");
+  if (st) st.innerHTML = metric(tr.audios, daIdade.filter((m) => m.format !== "video").length, age === "all" ? "" : ageLabel(age)) + metric(tr.videos, daIdade.filter((m) => m.format === "video").length, age === "all" ? "" : ageLabel(age));
+  grid.replaceChildren();
+  itens.forEach((m) => {
+    const card = document.createElement("article");
+    card.className = "media-card";
+    const player = m.format === "video" ? `<video controls playsinline preload="metadata" src="${m.src}"></video>` : `<audio controls preload="none" src="${m.src}"></audio>`;
+    card.innerHTML = `
+      <div class="media-thumb" data-type="${m.type}" aria-hidden="true"><span>${m.type === "video" ? "▶" : "♪"}</span></div>
+      <div class="media-body">
+        <span class="eyebrow">${m.type === "video" ? tr.videoOf : tr.audios} · ${esc(lessonTitle(getLesson(m.lesson)))}</span>
+        <h2>${esc(L3(m.title))}</h2>
+        ${player}
+        ${m.status === "conferencia" ? `<span class="media-selo">EM CONFERÊNCIA</span>` : ""}
+      </div>`;
+    grid.appendChild(card);
+  });
+  if (!itens.length) {
+    const p = document.createElement("p");
+    p.className = "result-text";
+    p.textContent = ({ pt: "Ainda não há vídeo para esta idade.", en: "No video for this age yet.", es: "Aún no hay video para esta edad." })[state.language] || "Ainda não há vídeo para esta idade.";
+    grid.appendChild(p);
+  }
+};
+
+// (5) Botao voltar do celular: cada tela vira um passo no historico (antes fechava o app).
+const NAV = { prof: 0, restaurando: false };
+function navFoto() {
+  const dlg = document.getElementById("lessonModuleDialog");
+  return { nav: 1, v: state.view, a: state.lessonAge, l: dlg.open ? state.activeModuleLesson : null, i: state.activeIndex, d: 0 };
+}
+function navEmbrulha(fn) {
+  return function (...args) {
+    if (NAV.restaurando || NAV.prof > 0) return fn.apply(this, args);
+    const antes = history.state && history.state.nav ? history.state : navFoto();
+    const urlAntes = location.href;
+    NAV.prof++;
+    let r;
+    try { r = fn.apply(this, args); } finally { NAV.prof--; }
+    const depois = navFoto();
+    const d0 = antes.d || 0;
+    const sem = (o) => JSON.stringify(Object.assign({}, o, { d: 0 }));
+    if (sem(antes) !== sem(depois)) {
+      const urlDepois = location.href;
+      history.replaceState(antes, "", urlAntes);
+      history.pushState(Object.assign(depois, { d: d0 + 1 }), "", urlDepois);
+    } else history.replaceState(Object.assign(depois, { d: d0 }), "", location.href);
+    return r;
+  };
+}
+setAge = navEmbrulha(setAge);
+setView = navEmbrulha(setView);
+openLessonModule = navEmbrulha(openLessonModule);
+openChapter = navEmbrulha(openChapter);
+openRef = navEmbrulha(openRef);
+backFromReader = navEmbrulha(backFromReader);
+function fecharLicao() {
+  const dlg = document.getElementById("lessonModuleDialog");
+  if (dlg.open) dlg.close();
+}
+const _fecharLicaoNav = navEmbrulha(fecharLicao);
+// Fechar a licao (X ou Esc) = um passo no historico.
+(function () {
+  const x = document.getElementById("closeModule");
+  const novo = x.cloneNode(true);
+  x.replaceWith(novo);
+  novo.addEventListener("click", () => _fecharLicaoNav());
+  document.getElementById("lessonModuleDialog").addEventListener("cancel", (e) => { e.preventDefault(); _fecharLicaoNav(); });
+})();
+window.addEventListener("popstate", (e) => {
+  const s = e.state;
+  if (!s || !s.nav) return;
+  NAV.restaurando = true;
+  try {
+    const dlg = document.getElementById("lessonModuleDialog");
+    if (!s.l && dlg.open) dlg.close();
+    if (s.i !== state.activeIndex && bibleData[s.i]) state.activeIndex = s.i;
+    if (state.lessonAge !== s.a) setAge(s.a);
+    setView(s.v);
+    if (s.l) openLessonModule(s.l);
+    window.scrollTo({ top: 0 });
+  } finally { NAV.restaurando = false; }
+  history.replaceState(s, "", location.href);
+});
+history.replaceState(navFoto(), "", location.href);
+
+// Botao "Voltar" visivel no alto de Biblia, Midia e Minha trilha.
+["bibleView", "mediaView", "pathView"].forEach((id) => {
+  const sec = document.getElementById(id);
+  if (!sec || sec.querySelector(".area-voltar")) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "area-voltar";
+  b.textContent = "‹ " + (t().back || "Voltar");
+  b.addEventListener("click", () => {
+    if (history.state && history.state.nav && history.state.d > 0) history.back();
+    else { setView("lessons"); window.scrollTo({ top: 0 }); }
+  });
+  sec.prepend(b);
+});
+const _setLangVoltar = setLanguage;
+setLanguage = function (lang) { _setLangVoltar(lang); document.querySelectorAll(".area-voltar").forEach((b) => { b.textContent = "‹ " + (t().back || "Voltar"); }); };
+
+// (6) Imagem da licao no card (Canva da Naira, Tg11305). Licao sem imagem continua com o icone da idade.
+const LICAO_IMG = { "nasc-3": "./media/nasc-pastores.jpg", "nasc-7": "./media/nasc-belem.jpg", "nasc-11": "./media/nasc-anjo-maria.jpg", "nasc-15": "./media/nasc-belem.jpg" };
+const _renderLessonsImg = renderLessons;
+renderLessons = function () {
+  _renderLessonsImg();
+  document.querySelectorAll("#lessonGrid .lesson-card").forEach((card) => {
+    const id = [...LIC.ordem].find((x) => { const l = getLesson(x); return l && card.querySelector("h2") && card.querySelector("h2").textContent === lessonTitle(l).toUpperCase() && String(l.idade) === card.dataset.age; });
+    const art = card.querySelector(".lesson-art");
+    if (!id || !LICAO_IMG[id] || !art) return;
+    art.classList.add("tem-img");
+    art.innerHTML = `<img src="${LICAO_IMG[id]}" alt="" loading="lazy">`;
+  });
+};
+renderLessons();
+
+// Contador da Midia = so a idade atual (renderStatus rodava depois e voltava a contar tudo).
+function mediaStatusIdade() {
+  const tr = t(); const age = state.lessonAge;
+  const st = document.getElementById("mediaStatus");
+  if (!st) return;
+  const d = MEDIA.filter((m) => m.src && m.lesson && getLesson(m.lesson) && (age === "all" || String(getLesson(m.lesson).idade) === age));
+  const rot = age === "all" ? "" : ageLabel(age);
+  st.innerHTML = metric(tr.audios, d.filter((m) => m.format !== "video").length, rot) + metric(tr.videos, d.filter((m) => m.format === "video").length, rot);
+}
+const _renderStatusMid = renderStatus;
+renderStatus = function () { _renderStatusMid(); mediaStatusIdade(); };
+mediaStatusIdade();

@@ -1659,3 +1659,122 @@ a.vref:hover, a.vref:focus-visible { color: var(--accent); }
 .aco-marcador em { font-style: normal; font-size: 14px; opacity: .8; }
 .aco-marc-ico { font-size: 28px; }
 .aco-marc-ir { padding: 10px 16px; border-radius: 999px; background: #ED5D1E; color: #FFFFFF; font-weight: 800; white-space: nowrap; }
+
+/* ---------- ENTRADA NEUTRA + IDADE COLORIDA (Naira Tg11255, 14/12/2026) ---------- */
+body.ent-neutra { background: #F4F2EE; }
+body.ent-neutra #lessonStatus, body.ent-neutra #lessonsView .toolbar { display: none; }
+body.ent-neutra .lesson-grid.age-picker { grid-template-columns: 1fr; max-width: 520px; margin: 4vh auto 0; gap: 14px; }
+.ent-cab { text-align: center; margin-bottom: 10px; }
+.ent-cab h2 { margin: 0; font: 800 34px/1.15 "Baloo 2", Fredoka, sans-serif; color: #2B2B2B; }
+.ent-cab p { margin: 6px 0 0; font: 400 17px/1.4 Nunito, sans-serif; color: #6B6B6B; }
+.ent-idade { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 76px; padding: 0 26px; border: 2px solid #D9D5CE; border-radius: 18px; background: #FFFFFF; color: #2B2B2B; cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+.ent-idade strong { font: 700 26px/1 "Baloo 2", Fredoka, sans-serif; }
+.ent-idade span { font-size: 34px; color: #9A958C; }
+.ent-idade:hover, .ent-idade:focus-visible { border-color: #2B2B2B; transform: translateY(-2px); outline: none; }
+
+/* dentro da idade: tela toda na cor da idade (mesmas cores do acordeao) */
+body.ent-cor-3-6 { background: linear-gradient(160deg, #5BBFE3, #7FD3EE 45%, #F3D15F); }
+body.ent-cor-7-10 { background: linear-gradient(160deg, #E0938A, #F2B5A0 50%, #F8D32A); }
+body.ent-cor-11-14 { background: linear-gradient(160deg, #7FB99E, #A9D4BC 50%, #E0B63B); }
+body.ent-cor-15-18 { background: linear-gradient(160deg, #FEF4EA, #F6D9B8 55%, #E07F07); }
+body[class*="ent-cor-"] #lessonStatus, body[class*="ent-cor-"] #lessonsView .toolbar { display: none; }
+.ent-faixa { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--ag-radius, 20px); background: var(--ag-m); color: var(--ag-on-m); box-shadow: 0 6px 0 var(--ag-o); }
+.ent-ico { display: grid; place-items: center; flex: 0 0 60px; height: 60px; border-radius: 50%; background: var(--ag-y); font-size: 32px; }
+.ent-tit { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ent-tit strong { font: 800 28px/1.1 var(--ag-title); }
+.ent-tit em { font: 700 16px/1.3 var(--ag-text); font-style: normal; opacity: .95; }
+.ent-troca { flex: 0 0 auto; padding: 12px 16px; border: 0; border-radius: 999px; background: #FFFFFF; color: #2B2B2B; font-weight: 800; cursor: pointer; }
+@media (max-width: 820px) {
+  .ent-cab h2 { font-size: 28px; }
+  .ent-faixa { flex-wrap: wrap; }
+  .ent-troca { width: 100%; }
+}
+
+/* ---------- IDENTIDADE + MENU DAS IDADES (Naira Tg11270, 14/12/2026) ----------
+   Cores solidas: azul-marinho, off-white, laranja, pink. 3-6 laranja, 7-10 pink, 11-14 azul, 15-18 marinho. */
+:root { --mp-marinho: #14213D; --mp-off: #F7F3EC; --mp-laranja: #F28C28; --mp-pink: #E8457E; --mp-azul: #2C5D8F; }
+body { background: var(--mp-off); }
+.sidebar { background: var(--mp-marinho); backdrop-filter: none; border-right: 0; }
+.sidebar .brand strong, .sidebar .nav-tab, .sidebar .account-panel strong { color: var(--mp-off); }
+.sidebar .brand span, .sidebar .account-panel span { color: rgba(247, 243, 236, .7); }
+.sidebar .brand-mark { background: var(--mp-laranja); box-shadow: none; }
+.sidebar .nav-tab[data-view="lessons"] { color: var(--mp-off); font-weight: 800; }
+.sidebar .nav-tab.active[data-view="lessons"] { background: rgba(247, 243, 236, .12); color: var(--mp-off); }
+.nav-idades { display: grid; gap: 6px; margin: 2px 0 10px 12px; }
+.nav-idade { display: block; width: 100%; min-height: 40px; padding: 0 14px; border: 0; border-left: 6px solid var(--c); border-radius: 10px; background: rgba(247, 243, 236, .08); color: var(--mp-off); font: 700 16px/1 "Baloo 2", Fredoka, sans-serif; text-align: left; cursor: pointer; }
+.nav-idade:hover, .nav-idade.active { background: var(--c); }
+.nav-idade-3-6, .ent-idade-3-6 { --c: var(--mp-laranja); }
+.nav-idade-7-10, .ent-idade-7-10 { --c: var(--mp-pink); }
+.nav-idade-11-14, .ent-idade-11-14 { --c: var(--mp-azul); }
+.nav-idade-15-18, .ent-idade-15-18 { --c: var(--mp-marinho); }
+.nav-idade-15-18 { border-left-color: var(--mp-off); }
+body.ent-neutra { background: var(--mp-off); }
+.ent-cab h2 { color: var(--mp-marinho); }
+.ent-idade[class*="ent-idade-"] { background: var(--c); border-color: var(--c); color: #FFFFFF; }
+.ent-idade[class*="ent-idade-"] span { color: rgba(255, 255, 255, .85); }
+.ent-idade[class*="ent-idade-"]:hover, .ent-idade[class*="ent-idade-"]:focus-visible { border-color: var(--mp-marinho); }
+body.ent-cor-3-6 { background: var(--mp-laranja); }
+body.ent-cor-7-10 { background: var(--mp-pink); }
+body.ent-cor-11-14 { background: var(--mp-azul); }
+body.ent-cor-15-18 { background: var(--mp-marinho); }
+:root:not([data-theme="dark"]) .sidebar .nav-tab.active[data-view="lessons"] { background: var(--mp-laranja); color: #FFFFFF; }
+:root:not([data-theme="dark"]) .sidebar .nav-tab.active[data-view="lessons"] span { background: rgba(255, 255, 255, .25); color: #FFFFFF; }
+
+/* ---------- CORES E FONTES DEFINIDAS (Naira Tg11271, 14/12/2026) ----------
+   Volta as cores/fontes do acordeao (Tg11194/11200); 7-10 sai do salmao e vira VERDE neutro; tudo neutro. */
+.nav-idade-3-6, .ent-idade-3-6, body.ent-cor-3-6 { --c: #5BBFE3; --c-txt: #FFFFFF; --f: Fredoka, sans-serif; }
+.nav-idade-7-10, .ent-idade-7-10, body.ent-cor-7-10 { --c: #8FA876; --c-txt: #1A1A1A; --f: "Patrick Hand SC", cursive; }
+.nav-idade-11-14, .ent-idade-11-14, body.ent-cor-11-14 { --c: #7FB99E; --c-txt: #1A1A1A; --f: Grandstander, sans-serif; }
+.nav-idade-15-18, .ent-idade-15-18, body.ent-cor-15-18 { --c: #FEF4EA; --c-txt: #012252; --f: Oswald, sans-serif; }
+.nav-idade { font-family: var(--f); font-size: 17px; }
+.nav-idade:hover, .nav-idade.active { background: var(--c); color: var(--c-txt); }
+.nav-idade-15-18 { border-left-color: var(--c); }
+.ent-idade[class*="ent-idade-"] { color: var(--c-txt); border-color: rgba(0, 0, 0, .08); }
+.ent-idade[class*="ent-idade-"] strong { font-family: var(--f); font-size: 28px; font-weight: 700; }
+.ent-idade[class*="ent-idade-"] span { color: var(--c-txt); opacity: .7; }
+body.ent-cor-3-6, body.ent-cor-7-10, body.ent-cor-11-14, body.ent-cor-15-18 { background: var(--c); }
+.ent-faixa { flex-wrap: wrap; background: #FFFFFF; color: #1A1A1A; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.ent-ico { background: var(--c); }
+.ent-tit strong { font-family: var(--f); font-weight: 700; }
+.ent-tit em { font-family: inherit; color: #555555; }
+.ent-troca { background: #F4F2EE; }
+.ent-areas { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.ent-area { flex: 1 1 120px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--c); color: var(--c-txt); font: 700 17px/1 var(--f); cursor: pointer; }
+.sidebar .nav-tab[data-view="bible"], .sidebar .nav-tab[data-view="reader"], .sidebar .nav-tab[data-view="media"], .sidebar .nav-tab[data-view="path"], .sidebar .account-panel { display: none; }
+#lessonsView[data-age] .lesson-card { background: #FFFFFF; border: 0; color: #1A1A1A; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+#lessonsView[data-age] .lesson-card h2 { font-family: var(--f); color: #1A1A1A; }
+#lessonsView[data-age] .lesson-card p { color: #333333; }
+#lessonsView[data-age] .lesson-art { background: var(--c); }
+#lessonsView[data-age] .lesson-card .pill { background: #F4F2EE; color: #1A1A1A; }
+#lessonsView[data-age] .lesson-card .primary-action { background: #ED5D1E; color: #FFFFFF; }
+#lessonsView[data-age] .lesson-card .secondary-action { background: #2E9E4F; color: #FFFFFF; }
+#lessonModuleDialog[data-age="7-10"] { --aco-fundo: #8FA876; --aco-txt: #1A1A1A; }
+
+/* ---------- Tg2417 (Naira via Einstein, 14/12/2026) ----------
+   Sem verde-abacate. Botoes: 3-6 azul, 7-10 laranja, 11-14 verde (Tg11278), 15-18 azul-marinho.
+   Tela inicial e menu: fonte padrao; fonte/layout de cada idade so DENTRO da idade. */
+.nav-idade-3-6, .ent-idade-3-6, body.ent-cor-3-6 { --c: #5BBFE3; --c-txt: #FFFFFF; }
+.nav-idade-7-10, .ent-idade-7-10, body.ent-cor-7-10 { --c: #F28C28; --c-txt: #FFFFFF; }
+.nav-idade-11-14, .ent-idade-11-14, body.ent-cor-11-14 { --c: #7FB99E; --c-txt: #1A1A1A; }
+.nav-idade-15-18, .ent-idade-15-18, body.ent-cor-15-18 { --c: #14213D; --c-txt: #FFFFFF; }
+.nav-idade { font: 700 16px/1 "Baloo 2", Fredoka, sans-serif; }
+.nav-idade-15-18 { border-left-color: var(--mp-off); }
+.ent-idade[class*="ent-idade-"] strong { font: 700 26px/1 "Baloo 2", Fredoka, sans-serif; }
+body.ent-cor-7-10 .topbar h1, body.ent-cor-15-18 .topbar h1, body.ent-cor-7-10 .topbar .eyebrow, body.ent-cor-15-18 .topbar .eyebrow, body.ent-cor-7-10 .topbar label, body.ent-cor-15-18 .topbar label { color: #FFFFFF; }
+#lessonModuleDialog[data-age="7-10"] { --aco-fundo: #F28C28; --aco-txt: #FFFFFF; }
+#lessonModuleDialog[data-age="15-18"] { --aco-fundo: #14213D; --aco-txt: #FFFFFF; }
+.media-selo { justify-self: start; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #ffe08a; color: #5a3b00; }
+
+/* VERSICULO ESCRITO NA LICAO (Naira Tg11303): texto do versiculo dentro da propria licao */
+.lessonbody blockquote.verso-escrito, blockquote.verso-escrito { margin: 10px 0 18px; padding: 12px 16px; font-size: 16px; line-height: 1.6; font-style: italic; }
+blockquote.verso-escrito sup { font-size: .7em; font-style: normal; font-weight: 700; margin: 0 2px 0 4px; opacity: .75; }
+blockquote.verso-escrito cite { display: block; margin-top: 6px; font-size: .85em; font-style: normal; font-weight: 700; opacity: .8; }
+
+/* ---------- CORRECOES Tg11303/11305: botao Voltar nas areas ---------- */
+.area-voltar { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 12px; padding: 10px 18px; min-height: 44px; border: 0; border-radius: 999px; background: #ED5D1E; color: #fff; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.area-voltar:active { transform: scale(.97); }
+.media-card .media-selo { display: inline-block; margin-top: 8px; }
+.media-card video, .media-card audio { width: 100%; margin-top: 8px; }
+.lesson-art.tem-img { padding: 0; overflow: hidden; background: #000 !important; }
+.lesson-art.tem-img::before, .lesson-art.tem-img::after { display: none !important; }
+.lesson-art.tem-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
