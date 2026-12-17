@@ -1479,3 +1479,33 @@ document.addEventListener("click", (ev) => {
 document.addEventListener("play", (ev) => {
   if (ev.target && ev.target.tagName === "VIDEO") abrirVideoGrande(ev.target);
 }, true);
+
+// Tg11549: tocar no topo do card (imagem ou circulo sem foto) abre o 1o video da licao em TELA CHEIA.
+// Sem video (15-18 = podcast) -> abre o mergulho.
+function cardLicaoId(card) {
+  return [...LIC.ordem].find((x) => { const l = getLesson(x); return l && card.querySelector("h2") && card.querySelector("h2").textContent === lessonTitle(l).toUpperCase() && String(l.idade) === card.dataset.age; });
+}
+function videoGrandeDaLicao(id) {
+  const m = MEDIA.find((x) => x.lesson === id && x.format === "video" && x.src && x.status === "ok");
+  if (!m) { openLessonModule(id); return; }
+  let v = document.getElementById("videoGrande");
+  if (!v) {
+    v = document.createElement("video");
+    v.id = "videoGrande"; v.controls = true; v.setAttribute("playsinline", "");
+    v.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;background:#000;z-index:9999;display:none";
+    const sair = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { v.pause(); v.style.display = "none"; } };
+    document.addEventListener("fullscreenchange", sair);
+    document.addEventListener("webkitfullscreenchange", sair);
+    v.addEventListener("webkitendfullscreen", () => { v.pause(); v.style.display = "none"; });
+    document.body.appendChild(v);
+  }
+  if (!v.src.endsWith(m.src.replace("./", "/"))) v.src = m.src;
+  v.style.display = "block";
+  abrirVideoGrande(v);
+}
+document.addEventListener("click", (ev) => {
+  const art = ev.target.closest("#lessonGrid .lesson-card .lesson-art");
+  if (!art) return;
+  const id = cardLicaoId(art.closest(".lesson-card"));
+  if (id) videoGrandeDaLicao(id);
+});

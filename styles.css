@@ -1781,3 +1781,4 @@ blockquote.verso-escrito cite { display: block; margin-top: 6px; font-size: .85e
 
 /* Tg11549: card de video clicavel (abre grande) */
 .media-card .media-thumb, .media-card h2 { cursor: pointer; }
+#lessonGrid .lesson-card .lesson-art { cursor: pointer; }
