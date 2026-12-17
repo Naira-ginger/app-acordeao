@@ -1509,3 +1509,24 @@ document.addEventListener("click", (ev) => {
   const id = cardLicaoId(art.closest(".lesson-card"));
   if (id) videoGrandeDaLicao(id);
 });
+
+// Tg11549: botao X para fechar o video grande (quando o aparelho nao entra em tela cheia).
+(function () {
+  const _vg = videoGrandeDaLicao;
+  videoGrandeDaLicao = function (id) {
+    _vg(id);
+    const v = document.getElementById("videoGrande");
+    if (!v || v.style.display === "none") return;
+    let x = document.getElementById("videoGrandeX");
+    if (!x) {
+      x = document.createElement("button");
+      x.id = "videoGrandeX"; x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Fechar vídeo");
+      x.style.cssText = "position:fixed;top:12px;right:12px;z-index:10000;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:24px;cursor:pointer";
+      x.addEventListener("click", () => { v.pause(); v.style.display = "none"; x.style.display = "none"; });
+      document.body.appendChild(x);
+      const sync = () => { if (v.style.display === "none") x.style.display = "none"; };
+      new MutationObserver(sync).observe(v, { attributes: true, attributeFilter: ["style"] });
+    }
+    x.style.display = "block";
+  };
+})();
