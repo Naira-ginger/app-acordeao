@@ -1778,3 +1778,6 @@ blockquote.verso-escrito cite { display: block; margin-top: 6px; font-size: .85e
 .lesson-art.tem-img { padding: 0; overflow: hidden; background: #000 !important; }
 .lesson-art.tem-img::before, .lesson-art.tem-img::after { display: none !important; }
 .lesson-art.tem-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Tg11549: card de video clicavel (abre grande) */
+.media-card .media-thumb, .media-card h2 { cursor: pointer; }

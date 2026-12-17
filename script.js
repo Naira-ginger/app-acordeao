@@ -1457,3 +1457,25 @@ function mediaStatusIdade() {
 const _renderStatusMid = renderStatus;
 renderStatus = function () { _renderStatusMid(); mediaStatusIdade(); };
 mediaStatusIdade();
+
+// Tg11549: video abre GRANDE (tela cheia) ao tocar no card, na miniatura ▶ ou no play.
+function abrirVideoGrande(v) {
+  if (!v) return;
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  if (document.fullscreenElement || document.webkitFullscreenElement) return;
+  try {
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+    else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  } catch (e) {}
+}
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest("video, audio, a, button")) return;
+  const box = ev.target.closest(".media-card, .audio-item");
+  if (!box) return;
+  const v = box.querySelector("video");
+  if (v) { ev.preventDefault(); abrirVideoGrande(v); }
+});
+document.addEventListener("play", (ev) => {
+  if (ev.target && ev.target.tagName === "VIDEO") abrirVideoGrande(ev.target);
+}, true);
