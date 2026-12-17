@@ -1486,7 +1486,7 @@ function cardLicaoId(card) {
   return [...LIC.ordem].find((x) => { const l = getLesson(x); return l && card.querySelector("h2") && card.querySelector("h2").textContent === lessonTitle(l).toUpperCase() && String(l.idade) === card.dataset.age; });
 }
 function videoGrandeDaLicao(id) {
-  const m = MEDIA.find((x) => x.lesson === id && x.format === "video" && x.src && x.status === "ok");
+  const m = MEDIA.find((x) => x.lesson === id && x.format === "video" && x.src);
   if (!m) { openLessonModule(id); return; }
   let v = document.getElementById("videoGrande");
   if (!v) {
