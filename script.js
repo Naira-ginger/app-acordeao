@@ -54,11 +54,14 @@ const MEDIA = [
   { lesson: "temp-15", serie: "temp", type: "podcast", format: "audio", src: "./media/temp-15-ep2.m4a", title: { pt: "Podcast · Jesus acalma a tempestade · 15-18 · Parte 2/4 (23:08)", en: "Podcast · Jesus calms the storm · 15-18 (PT) · Part 2/4 (23:08)", es: "Podcast · Jesús calma la tempestad · 15-18 (PT) · Parte 2/4 (23:08)" }, status: "conferencia" },
   { lesson: "temp-15", serie: "temp", type: "podcast", format: "audio", src: "./media/temp-15-ep3.m4a", title: { pt: "Podcast · Jesus acalma a tempestade · 15-18 · Parte 3/4 (24:50)", en: "Podcast · Jesus calms the storm · 15-18 (PT) · Part 3/4 (24:50)", es: "Podcast · Jesús calma la tempestad · 15-18 (PT) · Parte 3/4 (24:50)" }, status: "conferencia" },
   { lesson: "temp-15", serie: "temp", type: "podcast", format: "audio", src: "./media/temp-15-ep4.m4a", title: { pt: "Podcast · Jesus acalma a tempestade · 15-18 · Parte 4/4 (22:14)", en: "Podcast · Jesus calms the storm · 15-18 (PT) · Part 4/4 (22:14)", es: "Podcast · Jesús calma la tempestad · 15-18 (PT) · Parte 4/4 (22:14)" }, status: "conferencia" },
+  { lesson: "dan-3", serie: "dan", type: "video", format: "video", src: "./media/dan-3-desenho-novo.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 3-6 · Desenho novo com Téo e Nina (4:32)", en: "Video · Daniel in the Lions’ Den · 3-6 (PT) · New cartoon with Téo and Nina (4:32)", es: "Video · Daniel en el Foso de los Leones · 3-6 (PT) · Dibujo nuevo con Téo y Nina (4:32)" }, status: "ok" },
   { lesson: "dan-3", serie: "dan", type: "video", format: "video", src: "./media/dan-3-ep1-novo.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 3-6 · Vídeo 1 novo (4:26)", en: "Video · Daniel in the Lions’ Den · 3-6 (PT) · New video 1 (4:26)", es: "Video · Daniel en el Foso de los Leones · 3-6 (PT) · Video 1 nuevo (4:26)" }, status: "conferencia" },
   { lesson: "dan-3", serie: "dan", type: "video", format: "video", src: "./media/dan-3-ep2.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 3-6 · Vídeo 2 novo (6:24)", en: "Video · Daniel in the Lions’ Den · 3-6 (PT) · New video 2 (6:24)", es: "Video · Daniel en el Foso de los Leones · 3-6 (PT) · Video 2 nuevo (6:24)" }, status: "conferencia" },
   { lesson: "dan-3", serie: "dan", type: "video", format: "video", src: "./media/dan-3-ep1.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 3-6 · Versão antiga (7:41)", en: "Video · Daniel in the Lions’ Den · 3-6 (PT) · Old version (7:41)", es: "Video · Daniel en el Foso de los Leones · 3-6 (PT) · Versión antigua (7:41)" }, status: "conferencia" },
   { lesson: "dan-7", serie: "dan", type: "video", format: "video", src: "./media/dan-7-ep1.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 7-10 · Vídeo 1 novo (5:04)", en: "Video · Daniel in the Lions’ Den · 7-10 (PT) · New video 1 (5:04)", es: "Video · Daniel en el Foso de los Leones · 7-10 (PT) · Video 1 nuevo (5:04)" }, status: "conferencia" },
   { lesson: "dan-7", serie: "dan", type: "video", format: "video", src: "./media/dan-7-ep2.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 7-10 · Vídeo 2 (6:53)", en: "Video · Daniel in the Lions’ Den · 7-10 (PT) · Video 2 (6:53)", es: "Video · Daniel en el Foso de los Leones · 7-10 (PT) · Video 2 (6:53)" }, status: "conferencia" },
+  { lesson: "dan-11", serie: "dan", type: "video", format: "video", src: "./media/dan-11-desenho.mp4", title: { pt: "Vídeo · Daniel na Cova dos Leões · 11-14 · Desenho com Jenny e Felipe (6:34)", en: "Video · Daniel in the Lions’ Den · 11-14 (PT) · Cartoon with Jenny and Felipe (6:34)", es: "Video · Daniel en el Foso de los Leones · 11-14 (PT) · Dibujo con Jenny y Felipe (6:34)" }, status: "ok" },
+  { lesson: "dan-15", serie: "dan", type: "video", format: "video", src: "./media/dan-15-filme.mp4", title: { pt: "Filme · O Processo de Daniel · 15-18 (13:58)", en: "Film · The Trial of Daniel · 15-18 (PT) (13:58)", es: "Película · El Proceso de Daniel · 15-18 (PT) (13:58)" }, status: "ok" },
   ...LIC.series.filter((s) => s.id === "luz" || s.id === "dan").map((s) => ({ lesson: "", serie: s.id, type: "video", format: "video", src: "", title: s.titulo, status: "planned" })),
 ];
 
@@ -269,7 +272,12 @@ function getLesson(id) {
 // Tg1264: 3-10 so video; 11-14 video e podcast; 15-18 so podcast.
 function mediaKind(id) {
   const l = getLesson(id), a = l ? String(l.idade) : "";
-  return (a === "3-6" || a === "7-10") ? "vid" : a === "11-14" ? "both" : "pod";
+  if (a === "3-6" || a === "7-10") return "vid";
+  if (a === "11-14") return "both";
+  // 15-18 com filme (Daniel): a aba mostra video; com filme e podcast, mostra os dois.
+  const doId = MEDIA.filter((m) => m.lesson === id && m.src);
+  const filme = doId.some((m) => m.format === "video"), audio = doId.some((m) => m.format === "audio");
+  return filme ? (audio ? "both" : "vid") : "pod";
 }
 function mediaLabel(tr, id) { const k = mediaKind(id); return k === "vid" ? tr.tabs.midiaVid : k === "both" ? tr.tabs.midia : tr.tabs.midiaPod; }
 function mediaSoon(tr, id) { const k = mediaKind(id); return k === "vid" ? tr.soonVid : k === "both" ? tr.soon : tr.soonPod; }
